@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>T-Street Beach</title>
+
+    <!-- Link to your custom CSS file -->
+    <link rel="stylesheet" href="css/myStyles.css">
+</head>
+<body>
+
+    <!-- 
+        TOP OF PAGE
+        This id lets us jump back to the top using an on-page anchor link.
+    -->
+    <div id="top" class="page-wrapper">
+
+        <!-- 
+            NAVIGATION SECTION
+            This gives the user links back to your professional-looking pages.
+            Change these file names if your pages are named differently.
+        -->
+        <div class="nav-box">
+            <a href="index.html">Professional Pages</a>
+        </div>
+
+        <!-- 
+            HERO SECTION
+            This is the main intro area at the top of the page.
+        -->
+        <div class="hero-box">
+            <h1>T-Street Beach in Orange County</h1>
+            <p>
+                T-Street is one of my favorite beaches in Orange County because it has a laid-back vibe,
+                great surf, and a classic Southern California feel.
+            </p>
+
+            <!-- 
+                This is an on-page anchor link.
+                Clicking it jumps down to the "Why I Like T-Street" section.
+            -->
+            <p><a href="#favorites">Jump to my favorite things about T-Street</a></p>
+        </div>
+
+        <!-- 
+            IMAGE SECTION
+            This satisfies the requirement for at least one non-Bootstrap image.
+            Put your image in your assets folder and make sure the path matches.
+        -->
+        <div class="image-box">
+            <h2>T-Street View</h2>
+            <img src="assets/TStreet-Surf.jpg" alt="View of T-Street Beach in Orange County">
+            <p class="caption">
+                T-Street is known for its beach path, surf culture, and relaxed atmosphere.
+            </p>
+        </div>
+
+        <!-- 
+            CONTENT SECTION
+            This includes a nested list:
+            Ordered list with an unordered list inside it.
+        -->
+        <div class="content-box" id="favorites">
+            <h2>Why I Like T-Street</h2>
+
+            <ol>
+                <li>
+                    The atmosphere
+                    <ul>
+                        <li>Relaxed and local</li>
+                        <li>Classic Southern California vibe</li>
+                        <li>Fun place to walk and hang out</li>
+                    </ul>
+                </li>
+                <li>
+                    The beach itself
+                    <ul>
+                        <li>Good surf</li>
+                        <li>Pretty ocean views</li>
+                        <li>Close to San Clemente spots</li>
+                    </ul>
+                </li>
+                <li>
+                    The memories
+                    <ul>
+                        <li>Beach days with friends</li>
+                        <li>Sunsets</li>
+                        <li>A place that feels familiar and fun</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+
+        <!-- 
+            YOUTUBE VIDEO SECTION
+            This embeds a YouTube video directly onto the page.
+            You can swap this video out for any T-Street, surfing, or Orange County beach video you like.
+        -->
+        <div class="video-box">
+            <h2>T-Street Video</h2>
+            <p>Here is a YouTube video of T-Street!:</p>
+
+            <iframe 
+                width="560" 
+                height="315" 
+                src="https://www.youtube.com/watch?v=xchuhRpk1p8" 
+                title="YouTube video player" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        <!-- 
+            TABLEAU SECTION
+            This is a live, interactive Tableau graph.
+            This example uses a public Tableau visualization.
+            You can replace the link later if you find one you like better.
+        -->
+        <div class="tableau-box">
+            <h2>Interactive Tableau Graph</h2>
+            <p>
+                We need to keep T-Street clean!
+            </p>
+            
+
+
+            <!-- Tableau embed container -->
+           <div class='tableauPlaceholder' id='viz1680000000000' style='position: relative'>
+             <div class='tableauPlaceholder' id='viz1776222503724' style='position: relative'><noscript><a href='#'><img alt='Garbage in the Ocean ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Ga&#47;GarbageintheOceanVOTD&#47;GarbageintheOcean&#47;1_rss.png' style='border: none' /></a></noscript><object class='tableauViz'  style='display:none;'><param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /> <param name='embed_code_version' value='3' /> <param name='site_root' value='' /><param name='name' value='GarbageintheOceanVOTD&#47;GarbageintheOcean' /><param name='tabs' value='no' /><param name='toolbar' value='yes' /><param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Ga&#47;GarbageintheOceanVOTD&#47;GarbageintheOcean&#47;1.png' /> <param name='animate_transition' value='yes' /><param name='display_static_image' value='yes' /><param name='display_spinner' value='yes' /><param name='display_overlay' value='yes' /><param name='display_count' value='yes' /><param name='language' value='en-US' /><param name='filter' value='_gl=1*hakr1m*_ga*MTM0NzYwMTgzNC4xNzc2MjIyMTk4*_ga_8YLN0SNXVS*czE3NzYyMjIxOTYkbzEkZzAkdDE3NzYyMjIxOTckajU5JGwwJGgw*_gcl_au*MjYwNTY3NDkyLjE3NzYyMjIxOTg.' /></object></div>                <script type='text/javascript'>                    var divElement = document.getElementById('viz1776222503724');                    var vizElement = divElement.getElementsByTagName('object')[0];                    vizElement.style.width='900px';vizElement.style.height='927px';                    var scriptElement = document.createElement('script');                    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';                    vizElement.parentNode.insertBefore(scriptElement, vizElement);                </script>
+           <br><br>
+             <!-- <noscript>
+                    <a href='#'>
+                        <img alt='Tableau graph'
+                             src='https://public.tableau.com/static/images/Re/RegionalSampleWorkbook/Stocks/1_rss.png'
+                             style='border: none' />
+                    </a>
+                </noscript>
+
+                <object class='tableauViz' style='display:none;'>
+                    <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' />
+                    <param name='embed_code_version' value='3' />
+                    <param name='site_root' value='' />
+                    <param name='name' value='RegionalSampleWorkbook/Stocks' />
+                    <param name='tabs' value='no' />
+                    <param name='toolbar' value='yes' />
+                    <param name='static_image' value='https://public.tableau.com/static/images/Re/RegionalSampleWorkbook/Stocks/1.png' />
+                    <param name='animate_transition' value='yes' />
+                    <param name='display_static_image' value='yes' />
+                    <param name='display_spinner' value='yes' />
+                    <param name='display_overlay' value='yes' />
+                    <param name='display_count' value='yes' />
+                    <param name='language' value='en-US' />
+                </object>
+            </div>
+
+            <!-- Tableau JavaScript -->
+           <!--> <script type='text/javascript'>
+                var divElement = document.getElementById('viz1680000000000');
+                var vizElement = divElement.getElementsByTagName('object')[0];
+
+                /* Make the Tableau graph responsive */
+                vizElement.style.width = '100%';
+                vizElement.style.height = '700px';
+
+                var scriptElement = document.createElement('script');
+                scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+                vizElement.parentNode.insertBefore(scriptElement, vizElement);
+            </script>
+        </div>
+
+        <!-- 
+            FOOTER SECTION
+            Includes another on-page anchor that goes back to the top.
+        -->
+        <div class="footer-box">
+            <p>Thanks for visiting my T-Street page.
+                <br> Note: AI was used in the creation of this page, but I followed along closely and can understand and explain what AI did.
+            </p>
+            <p><a href="#top">Back to top</a></p>
+        </div>
+
+    </div>
+    <div class="game-link-box">
+    <a href="snake.html">Play my Beach Snake Game</a>
+</div>
+</body>
+</html>

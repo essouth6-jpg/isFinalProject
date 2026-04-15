@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beach Snake Game</title>
+
+  <style>
+    /* 
+      PAGE STYLING
+      This gives the whole page a beachy background and centers the game.
+    */
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(to bottom, #87ceeb 0%, #bfefff 35%, #f7e7b6 35%, #f2d49b 100%);
+      text-align: center;
+      color: #0b4f6c;
+    }
+
+    /* Main wrapper for the page content */
+    .game-wrapper {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* Title and description box */
+    .info-box {
+      background-color: rgba(255, 255, 255, 0.85);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    /* Score area */
+    .score-box {
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    /* Canvas styling */
+    canvas {
+      background-color: #f9f1dc; /* sandy game board */
+      border: 4px solid #0b4f6c;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    /* Button styling */
+    button {
+      margin-top: 15px;
+      padding: 10px 18px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      background-color: #0b4f6c;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #146c94;
+    }
+
+    /* Small instruction text */
+    .directions {
+      margin-top: 15px;
+      background-color: rgba(255, 255, 255, 0.85);
+      border-radius: 12px;
+      padding: 15px;
+    }
+
+    /* Link back styling */
+    .back-link {
+      display: inline-block;
+      margin-top: 20px;
+      color: #0b4f6c;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="game-wrapper">
+
+    <!-- Title / intro section -->
+    <div class="info-box">
+      <h1>Beach Snake Game</h1>
+      <p>
+        Use the arrow keys to guide your snake across the sand.
+        Collect beach balls to grow longer, but do not crash into yourself or the walls.
+      </p>
+    </div>
+
+    <!-- Score display -->
+    <div class="score-box">
+      Score: <span id="score">0</span>
+    </div>
+
+    <!-- 
+      CANVAS
+      This is where the game is drawn.
+      Width and height are both 400, which works well for a simple snake game.
+    -->
+    <canvas id="gameCanvas" width="400" height="400"></canvas>
+
+    <br>
+
+    <!-- Restart button -->
+    <button onclick="startGame()">Restart Game</button>
+
+    <!-- Instructions -->
+    <div class="directions">
+      <p><strong>Controls:</strong> Arrow keys</p>
+      <p><strong>Theme:</strong> The snake is a sea creature, and the food is a beach ball.</p>
+    </div>
+
+    <!-- Link back to scratch page -->
+    <a class="back-link" href="from scratch.html">Back to T-Street Page</a>
+  </div>
+
+  <script>
+    /*
+      ============================
+      BEACH SNAKE GAME JAVASCRIPT
+      ============================
+
+      This is a simple version of Snake.
+      The game board is a grid.
+      The snake moves one square at a time.
+      If it eats the food, it grows.
+      If it hits a wall or itself, the game ends.
+    */
+
+    // Get the canvas and its drawing context
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+
+    // Size of each square on the board
+    const box = 20;
+
+    // Number of rows/columns is based on canvas size / box size
+    const rows = canvas.height / box;
+    const cols = canvas.width / box;
+
+    // Game variables
+    let snake;
+    let direction;
+    let food;
+    let score;
+    let gameLoop;
+
+    /*
+      This function sets the game back to its starting state.
+      It runs when the page loads and when the Restart button is clicked.
+    */
+    function startGame() {
+      // Clear any previous game loop so we do not stack multiple loops
+      clearInterval(gameLoop);
+
+      // Snake starts with one segment in roughly the middle of the board
+      snake = [{ x: 9 * box, y: 9 * box }];
+
+      // Start moving to the right
+      direction = "RIGHT";
+
+      // Place the first food item
+      placeFood();
+
+      // Reset score
+      score = 0;
+      document.getElementById("score").textContent = score;
+
+      // Start the game loop
+      gameLoop = setInterval(drawGame, 150);
+    }
+
+    /*
+      This function randomly places the food on the board.
+      Food appears in a random square.
+    */
+    function placeFood() {
+      food = {
+        x: Math.floor(Math.random() * cols) * box,
+        y: Math.floor(Math.random() * rows) * box
+      };
+    }
+
+    /*
+      This listens for arrow key presses.
+      It changes the snake's direction.
+      The snake cannot instantly reverse into itself.
+    */
+    document.addEventListener("keydown", changeDirection);
+
+    function changeDirection(event) {
+      if (event.key === "ArrowLeft" && direction !== "RIGHT") {
+        direction = "LEFT";
+      } else if (event.key === "ArrowUp" && direction !== "DOWN") {
+        direction = "UP";
+      } else if (event.key === "ArrowRight" && direction !== "LEFT") {
+        direction = "RIGHT";
+      } else if (event.key === "ArrowDown" && direction !== "UP") {
+        direction = "DOWN";
+      }
+    }
+
+    /*
+      This checks whether the snake's head has hit its own body.
+      If so, the game should end.
+    */
+    function collision(head, snakeBody) {
+      for (let i = 0; i < snakeBody.length; i++) {
+        if (head.x === snakeBody[i].x && head.y === snakeBody[i].y) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    /*
+      This draws everything and updates the game state.
+      It runs over and over during the game.
+    */
+    function drawGame() {
+      // Clear the whole canvas first
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      /*
+        OPTIONAL BEACH DECOR:
+        Draw a simple "ocean strip" at the top of the board
+        to make the game look more beach-themed.
+      */
+      ctx.fillStyle = "#9fe2ff";
+      ctx.fillRect(0, 0, canvas.width, 80);
+
+      /*
+        Draw the snake.
+        The head is darker, the body is lighter.
+      */
+      for (let i = 0; i < snake.length; i++) {
+        if (i === 0) {
+          ctx.fillStyle = "#0b4f6c"; // darker head
+        } else {
+          ctx.fillStyle = "#2aa6b8"; // lighter body
+        }
+
+        ctx.fillRect(snake[i].x, snake[i].y, box, box);
+
+        // Add a border to each segment so it looks cleaner
+        ctx.strokeStyle = "#ffffff";
+        ctx.strokeRect(snake[i].x, snake[i].y, box, box);
+      }
+
+      /*
+        Draw the food as a beach ball.
+        We will make it a circle with colored stripes.
+      */
+      const foodCenterX = food.x + box / 2;
+      const foodCenterY = food.y + box / 2;
+      const radius = box / 2 - 2;
+
+      // Main circle
+      ctx.beginPath();
+      ctx.arc(foodCenterX, foodCenterY, radius, 0, Math.PI * 2);
+      ctx.fillStyle = "white";
+      ctx.fill();
+      ctx.closePath();
+
+      // Simple colored stripes on the beach ball
+      ctx.beginPath();
+      ctx.arc(foodCenterX, foodCenterY, radius, 0, Math.PI / 2);
+      ctx.lineTo(foodCenterX, foodCenterY);
+      ctx.fillStyle = "#ff6b6b";
+      ctx.fill();
+      ctx.closePath();
+
+      ctx.beginPath();
+      ctx.arc(foodCenterX, foodCenterY, radius, Math.PI / 2, Math.PI);
+      ctx.lineTo(foodCenterX, foodCenterY);
+      ctx.fillStyle = "#ffd93d";
+      ctx.fill();
+      ctx.closePath();
+
+      ctx.beginPath();
+      ctx.arc(foodCenterX, foodCenterY, radius, Math.PI, Math.PI * 1.5);
+      ctx.lineTo(foodCenterX, foodCenterY);
+      ctx.fillStyle = "#6bcB77";
+      ctx.fill();
+      ctx.closePath();
+
+      /*
+        Get the current position of the snake's head
+      */
+      let snakeX = snake[0].x;
+      let snakeY = snake[0].y;
+
+      /*
+        Move the head based on the current direction
+      */
+      if (direction === "LEFT") snakeX -= box;
+      if (direction === "UP") snakeY -= box;
+      if (direction === "RIGHT") snakeX += box;
+      if (direction === "DOWN") snakeY += box;
+
+      /*
+        If the snake eats the food:
+        - increase score
+        - place new food
+        - do NOT remove the tail (this makes the snake grow)
+      */
+      if (snakeX === food.x && snakeY === food.y) {
+        score++;
+        document.getElementById("score").textContent = score;
+        placeFood();
+      } else {
+        /*
+          If the snake did NOT eat food,
+          remove the last segment so the length stays the same
+        */
+        snake.pop();
+      }
+
+      /*
+        Create the new head position
+      */
+      const newHead = {
+        x: snakeX,
+        y: snakeY
+      };
+
+      /*
+        Check for wall collision
+      */
+      if (
+        snakeX < 0 ||
+        snakeY < 0 ||
+        snakeX >= canvas.width ||
+        snakeY >= canvas.height ||
+        collision(newHead, snake)
+      ) {
+        clearInterval(gameLoop);
+        alert("Game over! Your score was " + score);
+        return;
+      }
+
+      /*
+        Add the new head to the front of the snake array
+      */
+      snake.unshift(newHead);
+    }
+
+    // Start the game as soon as the page loads
+    startGame();
+  </script>
+</body>
+</html>
