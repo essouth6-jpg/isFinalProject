@@ -1,0 +1,179 @@
+/* 
+    GENERAL PAGE STYLING
+    This sets the overall look of the page.
+*/
+body {
+    background-color: #e6f7ff; /* custom background color requirement */
+    font-family: Arial, Helvetica, sans-serif; /* font family requirement */
+    color: #1f2d3d; /* font color requirement */
+    margin: 0;
+    padding: 0;
+}
+
+/* 
+    This wraps the entire page and keeps content centered.
+*/
+.page-wrapper {
+    width: 90%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* 
+    NAV BAR STYLING
+*/
+.nav-box {
+    background-color: #0b4f6c;
+    padding: 15px;
+    text-align: center;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.nav-box a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: bold;
+}
+
+.nav-box a:hover {
+    text-decoration: underline;
+}
+
+/* 
+    HERO / INTRO BOX
+*/
+.hero-box {
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* 
+    IMAGE SECTION
+*/
+.image-box {
+    background-color: #d9f0ff;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* 
+    Makes the image resize nicely and not overflow the page
+*/
+.image-box img {
+    width: 80%;
+    max-width: 500px;
+    height: auto;
+    border-radius: 10px;
+}
+
+/* 
+    Small style for the image caption
+*/
+.caption {
+    font-style: italic;
+    color: #4f6d7a;
+}
+
+/* 
+    CONTENT SECTION
+*/
+.content-box {
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+/* 
+    Adds spacing to list items so they are easier to read
+*/
+.content-box li {
+    margin-bottom: 10px;
+}
+
+/* 
+    VIDEO SECTION
+*/
+.video-box {
+    background-color: #d9f0ff;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* 
+    Makes the embedded video fit better on the page
+*/
+.video-box iframe {
+    max-width: 100%;
+    border: none;
+    border-radius: 10px;
+}
+
+/* 
+    TABLEAU SECTION
+*/
+.tableau-box {
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+/* 
+    FOOTER SECTION
+*/
+.footer-box {
+    background-color: #0b4f6c;
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* 
+    Footer link color
+*/
+.footer-box a {
+    color: #ffe680;
+    text-decoration: none;
+}
+
+.footer-box a:hover {
+    text-decoration: underline;
+}
+
+/* 
+    Heading colors
+*/
+h1, h2 {
+    color: #0b4f6c;
+}
+
+.game-link-box {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.game-link-box a {
+  background-color: #0b4f6c;
+  color: white;
+  padding: 12px 20px;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+.game-link-box a:hover {
+  background-color: #146c94;
+}
